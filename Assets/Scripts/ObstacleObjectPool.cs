@@ -21,11 +21,33 @@ public class ObstacleObjectPool : MonoBehaviour
 
     public GameObject Acquire(int obstacleType)
     {
-        return null;
+        List<GameObject> pool;
+        GameObject prefab;
+
+        switch (obstacleType)
+        {
+            case 0: pool = obstacleBarrelPool; prefab = obstacleBarrelPrefab; break;
+            case 1: pool = obstacleBarrierPool; prefab = obstacleBarrierPrefab; break;
+            case 2: pool = obstacleStoneWallPool; prefab = obstacleStoneWallPrefab; break;
+            default: return null;
+        }
+
+        foreach (GameObject obj in pool)
+        {
+            if (obj != null && !obj.activeInHierarchy)
+            {
+                obj.SetActive(true);
+                return obj;
+            }
+        }
+
+        GameObject newObj = Instantiate(prefab);
+        pool.Add(newObj);
+        return newObj;
     }
 
     public void Release(GameObject obstacle, int obstacleType)
     {
-
+        obstacle.SetActive(false);
     }
 }
